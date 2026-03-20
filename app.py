@@ -97,7 +97,7 @@ def get_user(user_id):
     """Get a specific user by ID"""
     connection = get_db_connection()
     cursor = connection.cursor(dictionary=True)
-    sql = "SELECT * FROM users WHERE id = %s"
+    sql = "SELECT id, username, name, email FROM users WHERE id = %s"
     cursor.execute(sql, (user_id,))
     user = cursor.fetchone()
     cursor.close()
