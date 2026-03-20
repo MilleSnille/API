@@ -41,6 +41,7 @@ def index():
         <li> POST /login - logga in och få en token </li>
         <li> POST /register - registrera en ny user </li>
         <li> PUT /users/&lt;id&gt; - uppdatera user med id - kräver inloggning (token)</li>
+        <li> GET /protected - skyddad route - kräver inloggning (token)</li>
     </ul>
     """
 @app.route('/users', methods=['GET'])
@@ -220,6 +221,12 @@ def register():
     finally:
         if connection:
             connection.close()
+
+@app.route('/protected', methods=['GET'])
+@jwt_required()
+def protected():
+    current_user = get_jwt_identity()
+    return jsonify(logged_in_as=current_user), 200
 
 if __name__ == "__main__": 
     app.run(debug=True, port=3000)  
